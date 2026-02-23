@@ -1,0 +1,49 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: blog-content
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  datasource:
+    url: jdbc:mysql://192.168.10.58:3306/xiaomay-blog?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: Idea
+    password: "Qwer@2017"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: 192.168.10.58
+      port: 6379
+  sql:
+    init:
+      mode: always
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+blog:
+  file:
+    storage-type: s3
+    max-size: 20MB
+    local-base-url: /api/files
+    local-upload-dir: uploads
+    s3:
+      endpoint: http://192.168.10.58:9000
+      access-key: GYxUBvFsg9e5mAInyHiz
+      secret-key: h13eKWGKLmGFstei7FQ6OwaEZFjtbGc81cNja3c2
+      bucket: xiaomay-blog
+      public-base-url: http://192.168.10.58:9000/xiaomay-blog
+
+logging:
+  level:
+    root: info

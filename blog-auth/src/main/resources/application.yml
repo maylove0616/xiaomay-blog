@@ -1,0 +1,32 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: blog-auth
+  datasource:
+    url: jdbc:mysql://192.168.10.58:3306/xiaomay-blog?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: Idea
+    password: "Qwer@2017"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: 192.168.10.58
+      port: 6379
+  sql:
+    init:
+      mode: always
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    root: info

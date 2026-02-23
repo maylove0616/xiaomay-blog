@@ -1,0 +1,38 @@
+# Maven
+target/
+**/target/
+
+# Build logs
+*.log
+logs/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# Env and local config
+.env
+.env.*
+application-local.yml
+application-local.yaml
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+
+# Local file storage
+uploads/
+**/uploads/
